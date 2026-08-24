@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Prodigal Heart</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        /* ✨ Memory Particles */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        /* Content */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 100px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Title */
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .author {
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        /* Divider */
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: #d4af6a;
+            margin: 20px auto;
+            opacity: 0.7;
+        }
+
+        /* Text */
+        p {
+            line-height: 1.7;
+            color: #ddd;
+        }
+
+        /* Buttons */
+        .buttons {
+            margin-top: 30px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            background: #000;
+            border: 2px solid #ffffff22;
+            color: white;
+            padding: 12px 24px;
+            margin: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        button:hover {
+            border-color: #d4af6a;
+            box-shadow: 0 0 15px #d4af6a66;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="particles"></canvas>
+
+    <div class="container">
+        <h1>The Prodigal Heart</h1>
+        <p class="author"><b>Written by William Kapadia</b></p>
+
+        <div class="divider"></div>
+
+        <h3>Summary</h3>
+
+        <p><i>The Prodigal Heart</i> follows the story of Sam and Lydia, a couple torn apart
+                by a tragic misunderstanding that leads Lydia into an abusive relationship and homelessness while
+                carrying another man's child. Sam takes her in, raises her son as his own, and
+                eventually marries her, building his life with her.</p>
+
+        <div class="buttons">
+            <a href="The_Prodigal_Heart.pdf" target="_blank">
+                <button>View Script</button>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById("particles");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+
+        for (let i = 0; i < 150; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 3 + 1,
+                speed: Math.random() * 0.5 + 0.2,
+                opacity: Math.random()
+            });
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+
+                ctx.fillStyle = `rgba(212, 175, 106, ${p.opacity})`;
+                ctx.fill();
+
+                p.y -= p.speed;
+
+                if (p.y < -10) {
+                    p.y = canvas.height + 10;
+                    p.x = Math.random() * canvas.width;
+                }
+            }
+        }
+
+        setInterval(drawParticles, 30);
+
+        window.addEventListener("resize", () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+
+</body>
+
+</html>
